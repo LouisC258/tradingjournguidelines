@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradingJournal_UserGuideline_2027_LouisChu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      background-color: #0d1016;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+    }
+
+    /* Theme Tokens */
+    .theme-dark {
+      --pg-bg: #14171D;
+      --pg-surface: #1B1F27;
+      --pg-surface-alt: #222732;
+      --pg-border: #2C3240;
+      --pg-border-strong: #3E4658;
+      --pg-text: #F1F5F9;
+      --pg-text-muted: #94A3B8;
+      --pg-text-dim: #64748B;
+      --pg-accent: #38BDF8;
+      --pg-accent-soft: rgba(56, 189, 248, 0.14);
+      --pg-gold: #F59E0B;
+      --pg-gold-soft: rgba(245, 158, 11, 0.14);
+      --pg-green: #34D399;
+      --pg-green-soft: rgba(52, 211, 153, 0.14);
+      --pg-red: #F87171;
+      --pg-red-soft: rgba(248, 113, 113, 0.14);
+      --pg-purple: #A78BFA;
+      --pg-purple-soft: rgba(167, 139, 250, 0.14);
+      --pg-dot: rgba(148, 163, 184, 0.2);
+    }
+
+    .theme-light {
+      --pg-bg: #FAF9F6;
+      --pg-surface: #FFFFFF;
+      --pg-surface-alt: #F3F1EB;
+      --pg-border: #DDDAD0;
+      --pg-border-strong: #C2BEB2;
+      --pg-text: #0F172A;
+      --pg-text-muted: #475569;
+      --pg-text-dim: #64748B;
+      --pg-accent: #0284C7;
+      --pg-accent-soft: rgba(2, 132, 199, 0.10);
+      --pg-gold: #B45309;
+      --pg-gold-soft: rgba(180, 83, 9, 0.10);
+      --pg-green: #059669;
+      --pg-green-soft: rgba(5, 150, 105, 0.10);
+      --pg-red: #DC2626;
+      --pg-red-soft: rgba(220, 38, 38, 0.10);
+      --pg-purple: #7C3AED;
+      --pg-purple-soft: rgba(124, 58, 237, 0.10);
+      --pg-dot: rgba(100, 116, 139, 0.24);
+    }
+
+    /* Exact A4 Portrait Page */
+    .guide-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 10mm 11mm 8mm 11mm;
+      background-color: var(--pg-bg);
+      color: var(--pg-text);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      transform-origin: top center;
+    }
+
+    .dot-bg {
+      background-image: radial-gradient(var(--pg-dot) 1px, transparent 1px);
+      background-size: 5mm 5mm;
+    }
+
+    .g-card {
+      background-color: var(--pg-surface);
+      border: 1px solid var(--pg-border);
+      border-radius: 8px;
+    }
+
+    .g-card-alt {
+      background-color: var(--pg-surface-alt);
+      border: 1px solid var(--pg-border);
+      border-radius: 6px;
+    }
+
+    .g-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .g-callout-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      background: var(--pg-accent);
+      color: #0F172A;
+      flex-shrink: 0;
+    }
+
+    .g-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid var(--pg-border);
+      flex-shrink: 0;
+    }
+
+    .g-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--pg-border);
+      font-size: 8px;
+      color: var(--pg-text-dim);
+      flex-shrink: 0;
+    }
+
+    .g-designer {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--pg-gold);
+    }
+
+    .g-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pg-text);
+      margin-bottom: 6px;
+    }
+
+    .g-title-bar::before {
+      content: '';
+      display: inline-block;
+      width: 3.5px;
+      height: 13px;
+      border-radius: 2px;
+      background: var(--pg-accent);
+    }
+
+    .page-scaler-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 12px 64px 12px;
+      width: 100%;
+    }
+
+    .page-slot {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    @media print {
+      body {
+        background: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-scaler-wrap {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+      }
+      .page-slot {
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page-slot:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .guide-page {
+        box-shadow: none !important;
+        transform: none !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP FLOATING TOOLBAR (Hidden on Print) -->
+  <header class="no-print sticky top-0 z-50 bg-[#12151C]/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold text-slate-100">2027 交易日誌精裝使用手冊 (PDF 圖文指南)</h1>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">8 PAGES · ULTIMATE</span>
+          </div>
+          <p class="text-[11px] text-slate-400">GoodNotes / Notability 實戰手冊・<span class="text-amber-400 font-semibold">Designed by Louis Chu</span></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex rounded-lg bg-slate-900 p-1 border border-slate-800">
+          <button data-theme="dark" class="theme-btn px-3 py-1.5 rounded-md text-xs font-semibold transition">深色 Dark</button>
+          <button data-theme="light" class="theme-btn px-3 py-1.5 rounded-md text-xs font-semibold transition">淺色 Light</button>
+        </div>
+        <button id="btn-print-guide" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          一鍵匯出使用手冊 PDF
+        </button>
+      </div>
+    </div>
+    <div class="bg-slate-900/80 border-t border-slate-800/80 px-4 py-1 text-center text-[11px] text-slate-400">
+      匯出提示：目的地揀 <strong class="text-slate-200">另存為 PDF</strong>・邊界設為 <strong class="text-slate-200">無 (None)</strong>・務必剔選 <strong class="text-amber-400">背景圖形 (Background graphics)</strong>（內置目錄 Hyperlink 跳轉）
+    </div>
+  </header>
+
+  <!-- ALL 8 GUIDE PAGES -->
+  <main id="guide-root" class="page-scaler-wrap">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: COVER & SYSTEM PHILOSOPHY                                   -->
+    <!-- =================================================================== -->
+    <div class="page-slot">
+      <section id="guide-p1" class="guide-page theme-dark">
+        <div class="flex-1 flex flex-col justify-between p-7 g-card dot-bg" style="border-width: 1.5px; border-color: var(--pg-border-strong);">
+          
+          <!-- Top Meta -->
+          <div class="flex items-center justify-between">
+            <span class="g-badge font-mono-num" style="background: var(--pg-accent-soft); color: var(--pg-accent);">OFFICIAL USER HANDBOOK</span>
+            <span class="font-mono-num text-[10px] font-bold tracking-widest" style="color: var(--pg-text-muted);">2027 PRO EDITION</span>
+          </div>
+
+          <!-- Hero Title -->
+          <div class="mt-4">
+            <div class="font-mono-num text-[10px] uppercase tracking-[0.25em] mb-2" style="color: var(--pg-gold);">
+              ICT · SMC · CRT · MTFA · 3-TP EXECUTION SYSTEM
+            </div>
+            <h1 class="text-[38px] font-black tracking-tight leading-[1.12]" style="color: var(--pg-text);">
+              交易日誌實戰使用手冊
+            </h1>
+            <p class="text-[15px] font-semibold mt-2" style="color: var(--pg-text-muted);">
+              從盤前劇本、3 注平倉管理到量化情緒稅：把 GoodNotes 變成你最強嘅交易優勢引擎
+            </p>
+            <div class="inline-flex items-center gap-2 mt-4 px-3.5 py-1 rounded-full border" style="border-color: var(--pg-gold); background: var(--pg-gold-soft);">
+              <span class="w-1.5 h-1.5 rounded-full" style="background: var(--pg-gold);"></span>
+              <span class="font-mono-num text-[10px] font-bold tracking-widest" style="color: var(--pg-gold);">Designed by Louis Chu · 2027</span>
+            </div>
+          </div>
+
+          <!-- Custom SVG Diagram: 4-Stage Closed-Loop Trading System -->
+          <div class="g-card p-4 my-5" style="background: var(--pg-bg);">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[9.5px] font-bold uppercase tracking-wider" style="color: var(--pg-accent);">The 4-Stage Pro Trader Feedback Loop 職業交易閉環</span>
+              <span class="font-mono-num text-[8.5px]" style="color: var(--pg-text-dim);">XAUUSD · EURUSD · HS50 · NQ · DJI · S&amp;P500</span>
+            </div>
+            <svg viewBox="0 0 640 135" class="w-full h-auto">
+              <defs>
+                <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+                </marker>
+                <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+                </marker>
+              </defs>
+
+              <!-- Step 1 -->
+              <rect x="6" y="16" width="136" height="78" rx="8" fill="var(--pg-surface)" stroke="#38BDF8" stroke-width="1.5"/>
+              <text x="18" y="34" fill="#38BDF8" font-size="9" font-weight="800" font-family="JetBrains Mono">01 PRE-MARKET</text>
+              <text x="18" y="52" fill="var(--pg-text)" font-size="11.5" font-weight="700">盤前計劃與狀態</text>
+              <text x="18" y="68" fill="var(--pg-text-muted)" font-size="8.5">精力檢核・DXY / SMT</text>
+              <text x="18" y="81" fill="var(--pg-text-muted)" font-size="8.5">紅字新聞・CRT 區間</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="144" y1="55" x2="168" y2="55" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-sky)"/>
+
+              <!-- Step 2 -->
+              <rect x="172" y="16" width="136" height="78" rx="8" fill="var(--pg-surface)" stroke="#34D399" stroke-width="1.5"/>
+              <text x="184" y="34" fill="#34D399" font-size="9" font-weight="800" font-family="JetBrains Mono">02 EXECUTION</text>
+              <text x="184" y="52" fill="var(--pg-text)" font-size="11.5" font-weight="700">MTFA 與 3 注平倉</text>
+              <text x="184" y="68" fill="var(--pg-text-muted)" font-size="8.5">7 級時間週期漏斗</text>
+              <text x="184" y="81" fill="var(--pg-text-muted)" font-size="8.5">TP1–TP3・MAE / MFE</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="310" y1="55" x2="334" y2="55" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-sky)"/>
+
+              <!-- Step 3 -->
+              <rect x="338" y="16" width="136" height="78" rx="8" fill="var(--pg-surface)" stroke="#F59E0B" stroke-width="1.5"/>
+              <text x="350" y="34" fill="#F59E0B" font-size="9" font-weight="800" font-family="JetBrains Mono">03 LEDGER</text>
+              <text x="350" y="52" fill="var(--pg-text)" font-size="11.5" font-weight="700">15 秒過數總帳目</text>
+              <text x="350" y="68" fill="var(--pg-text-muted)" font-size="8.5">集中統計 Plan R / Net R</text>
+              <text x="350" y="81" fill="var(--pg-text-muted)" font-size="8.5">抓出總「情緒稅」</text>
+
+              <!-- Arrow 3->4 -->
+              <line x1="476" y1="55" x2="500" y2="55" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-sky)"/>
+
+              <!-- Step 4 -->
+              <rect x="504" y="16" width="130" height="78" rx="8" fill="var(--pg-surface)" stroke="#A78BFA" stroke-width="1.5"/>
+              <text x="516" y="34" fill="#A78BFA" font-size="9" font-weight="800" font-family="JetBrains Mono">04 WEEKEND</text>
+              <text x="516" y="52" fill="var(--pg-text)" font-size="11.5" font-weight="700">週末深度覆盤</text>
+              <text x="516" y="68" fill="var(--pg-text-muted)" font-size="8.5">Missed A+ / Good Skips</text>
+              <text x="516" y="81" fill="var(--pg-text-muted)" font-size="8.5">鎖定下週 W/D/4H DOL</text>
+
+              <!-- Feedback loop line back to Step 1 -->
+              <path d="M 569 96 L 569 118 L 74 118 L 74 98" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-gold)"/>
+              <rect x="225" y="109" width="190" height="17" rx="8" fill="var(--pg-bg)" stroke="#F59E0B" stroke-width="1"/>
+              <text x="320" y="120.5" text-anchor="middle" fill="#F59E0B" font-size="8.5" font-weight="700">數據驅動迭代・下週只做高勝率時段與模型</text>
+            </svg>
+          </div>
+
+          <!-- Core Principle + Layout Choice -->
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="g-card p-3" style="background: var(--pg-bg);">
+              <div class="text-[10px] font-bold mb-1" style="color: var(--pg-accent);">核心設計哲學：少寫廢話，精準記錄</div>
+              <p class="text-[9px] leading-relaxed" style="color: var(--pg-text-muted);">
+                手寫交易日誌最常失敗嘅原因係「太繁複而斷纜」。呢套系統將所有重複項目（品種、Kill Zone、7 大 ICT/CRT 條件、盤前狀態）設計成<strong style="color: var(--pg-text);">「一筆圈選」</strong>，把你最寶貴嘅專注力留俾<strong style="color: var(--pg-text);">圖表標註</strong>同<strong style="color: var(--pg-text);">一句到位嘅覆盤反思</strong>。
+              </p>
+            </div>
+            <div class="g-card p-3" style="background: var(--pg-bg);">
+              <div class="text-[10px] font-bold mb-1" style="color: var(--pg-gold);">橫向 (1頁) vs 直向 (2頁一組) 點揀？</div>
+              <ul class="text-[9px] leading-relaxed space-y-1" style="color: var(--pg-text-muted);">
+                <li><strong style="color: var(--pg-text);">橫向 1 頁版：</strong>左數據右貼圖，平日快手紀錄、一頁睇晒全景最爽。</li>
+                <li><strong style="color: var(--pg-text);">直向 2 頁版：</strong>第 1 頁大行距手寫、第 2 頁全版貼 HTF/MTF/LTF 3 張高清大圖，深度覆盤首選。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Clickable Table of Contents -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[9px] font-bold uppercase tracking-widest" style="color: var(--pg-text-dim);">Handbook Contents · 點擊目錄即跳轉</span>
+              <span class="g-designer">Designed by Louis Chu</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <a href="#guide-p2" class="g-card p-2 no-underline" style="background: var(--pg-bg);">
+                <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-accent);">P.02 · CH 01</div>
+                <div class="text-[9px] font-bold mt-0.5" style="color: var(--pg-text);">匯入、5色筆與iPad技巧</div>
+              </a>
+              <a href="#guide-p3" class="g-card p-2 no-underline" style="background: var(--pg-bg); border-color: var(--pg-gold);">
+                <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-gold);">P.03 · CH 02 ★</div>
+                <div class="text-[9px] font-bold mt-0.5" style="color: var(--pg-text);">手帳 × 模板組合玩法</div>
+              </a>
+              <a href="#guide-p4" class="g-card p-2 no-underline" style="background: var(--pg-bg);">
+                <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-accent);">P.04 · CH 03</div>
+                <div class="text-[9px] font-bold mt-0.5" style="color: var(--pg-text);">交易紀錄頁 7 區解剖圖</div>
+              </a>
+              <a href="#guide-p5" class="g-card p-2 no-underline" style="background: var(--pg-bg);">
+                <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-gold);">P.05 · CH 04</div>
+                <div class="text-[9px] font-bold mt-0.5" style="color: var(--pg-text);">3-TP・MAE/MFE 範例</div>
+              </a>
+              <a href="#guide-p6" class="g-card p-2 no-underline col-span-2" style="background: var(--pg-bg); border-color: var(--pg-accent);">
+                <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-accent);">P.06 · CH 05 ★ 香港交易員速查卡</div>
+                <div class="text-[9px] font-bold mt-0.5" style="color: var(--pg-text);">HKT Kill Zones・SMT 配對・評級標準・3-TP 計數公式</div>
+              </a>
+              <a href="#guide-p7" class="g-card p-2 no-underline" style="background: var(--pg-bg);">
+                <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-green);">P.07 · CH 06</div>
+                <div class="text-[9px] font-bold mt-0.5" style="color: var(--pg-text);">每日・總帳目・週末 SOP</div>
+              </a>
+              <a href="#guide-p8" class="g-card p-2 no-underline" style="background: var(--pg-bg);">
+                <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-purple);">P.08 · CH 07</div>
+                <div class="text-[9px] font-bold mt-0.5" style="color: var(--pg-text);">避坑 Q&amp;A 與 30 日挑戰</div>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: IPAD IMPORT, HYPERLINKS & APPLE PENCIL COLOR-CODING         -->
+    <!-- =================================================================== -->
+    <div class="page-slot">
+      <section id="guide-p2" class="guide-page theme-dark">
+        <div class="g-header">
+          <div>
+            <span class="font-mono-num text-[9px] font-bold" style="color: var(--pg-accent);">CHAPTER 01</span>
+            <h2 class="text-[15px] font-extrabold leading-tight">iPad 匯入設定、Hyperlink 秘訣與手寫顏色系統</h2>
+          </div>
+          <a href="#guide-p1" class="g-badge no-underline font-mono-num" style="background: var(--pg-surface-alt); color: var(--pg-text-muted); border: 1px solid var(--pg-border);">↑ 回目錄</a>
+        </div>
+
+        <!-- Section 1: 3-Step Visual Export & Import Guide -->
+        <div class="g-title-bar">一、三步完成高清 PDF 匯出並匯入 GoodNotes / Notability</div>
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <!-- Step 1 -->
+          <div class="g-card p-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="g-callout-num">1</span>
+                <span class="font-mono-num text-[8px] font-bold" style="color: var(--pg-text-dim);">EXPORT PDF</span>
+              </div>
+              <div class="text-[10.5px] font-bold mb-1">瀏覽器一鍵匯出設定</div>
+              <p class="text-[8.5px] leading-relaxed mb-2" style="color: var(--pg-text-muted);">
+                打開生成器選好 2027 年與深/淺色後按「一鍵匯出 PDF」，列印視窗必須核對以下 3 項：
+              </p>
+            </div>
+            <!-- Mini Print Dialog SVG -->
+            <div class="g-card-alt p-2 font-mono-num text-[8px] space-y-1">
+              <div class="flex justify-between"><span>目的地 Destination</span><span style="color: var(--pg-accent);">另存為 PDF</span></div>
+              <div class="flex justify-between"><span>邊界 Margins</span><span style="color: var(--pg-gold);">無 (None)</span></div>
+              <div class="flex justify-between items-center">
+                <span>背景圖形 Background</span>
+                <span class="px-1.5 py-0.5 rounded text-[7.5px] font-bold" style="background: var(--pg-green-soft); color: var(--pg-green);">✓ 必剔 ON</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="g-card p-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="g-callout-num">2</span>
+                <span class="font-mono-num text-[8px] font-bold" style="color: var(--pg-text-dim);">IMPORT TO IPAD</span>
+              </div>
+              <div class="text-[10.5px] font-bold mb-1">雙軌匯入：手帳 + 單頁範本</div>
+              <p class="text-[8.5px] leading-relaxed mb-2" style="color: var(--pg-text-muted);">
+                用 AirDrop 或 iCloud 傳去 iPad，建議同時匯入兩個版本達致最高效率：
+              </p>
+            </div>
+            <div class="space-y-1.5 text-[8.5px]">
+              <div class="g-card-alt p-1.5">
+                <strong style="color: var(--pg-accent);">完整手帳 PDF：</strong>直接打開成為「2027 交易總部」筆記本。
+              </div>
+              <div class="g-card-alt p-1.5">
+                <strong style="color: var(--pg-gold);">單款交易頁 PDF：</strong>放入 GoodNotes「筆記本範本」，之後隨時按 <span class="font-mono-num font-bold">+</span> 無限新增交易頁！
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="g-card p-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="g-callout-num">3</span>
+                <span class="font-mono-num text-[8px] font-bold" style="color: var(--pg-text-dim);">HYPERLINK TIP</span>
+              </div>
+              <div class="text-[10.5px] font-bold mb-1">點樣點擊頂部頁籤跳轉？</div>
+              <p class="text-[8.5px] leading-relaxed mb-2" style="color: var(--pg-text-muted);">
+                好多新手以為 Hyperlink 壞咗，其實只係仲喺「畫筆編輯模式」：
+              </p>
+            </div>
+            <div class="g-card-alt p-2 space-y-1.5 text-[8.5px]">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded font-bold text-[7.5px]" style="background: var(--pg-accent-soft); color: var(--pg-accent);">GoodNotes</span>
+                <span style="color: var(--pg-text-muted);">點右上角「停用筆刷 / 閱讀模式」即可點頁籤跳轉。</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded font-bold text-[7.5px]" style="background: var(--pg-purple-soft); color: var(--pg-purple);">Notability</span>
+                <span style="color: var(--pg-text-muted);">切換去「手指瀏覽工具 (Hand Tool)」再點頁籤。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: 8-Tab Architecture Map -->
+        <div class="g-title-bar">二、完整手帳 8 大 Hyperlink 頁籤功能地圖</div>
+        <div class="g-card p-3 mb-4">
+          <div class="grid grid-cols-4 gap-2 text-[8.5px]">
+            <div class="g-card-alt p-2">
+              <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-accent);">TAB 01 · 封面</div>
+              <div class="font-bold mt-0.5">專屬封面與快捷索引</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-muted);">填寫帳戶名、週期，一按直達所有頁面。</div>
+            </div>
+            <div class="g-card-alt p-2">
+              <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-accent);">TAB 02 · 規則 &amp; 風控</div>
+              <div class="font-bold mt-0.5">交易憲法與 Prop 紅線</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-muted);">記實每日最大虧損、一致性規則與新聞限制。</div>
+            </div>
+            <div class="g-card-alt p-2">
+              <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-accent);">TAB 03 · 月度總覽</div>
+              <div class="font-bold mt-0.5">月曆盈虧與品種統計</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-muted);">每日填上 Net R，月底一眼睇清 6 大品種強弱。</div>
+            </div>
+            <div class="g-card-alt p-2">
+              <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-gold);">TAB 04 · 週/週末覆盤</div>
+              <div class="font-bold mt-0.5">Mon–Sun 覆盤與下週 DOL</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-muted);">連週末覆盤、Missed A+、Good Skips 與下週方向。</div>
+            </div>
+            <div class="g-card-alt p-2">
+              <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-green);">TAB 05 · 盤前計劃</div>
+              <div class="font-bold mt-0.5">盤前狀態、DXY 與劇本</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-muted);">先檢核精力心態、DXY/SMT，再貼盤前 HTF 圖。</div>
+            </div>
+            <div class="g-card-alt p-2" style="border-color: var(--pg-gold);">
+              <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-gold);">TAB 06 · 交易總帳目 ★</div>
+              <div class="font-bold mt-0.5">20–25 筆高速數據總表</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-muted);">平倉後 15 秒過數，月底唔使逐頁翻嚟計數！</div>
+            </div>
+            <div class="g-card-alt p-2" style="border-color: var(--pg-accent);">
+              <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-accent);">TAB 07 · 交易紀錄 ★</div>
+              <div class="font-bold mt-0.5">MTFA + 3-TP + MAE/MFE</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-muted);">核心單筆分析頁，支援無限複製新增。</div>
+            </div>
+            <div class="g-card-alt p-2">
+              <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-purple);">TAB 08 · Playbook</div>
+              <div class="font-bold mt-0.5">5mm 點陣 A+ 模型庫</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-muted);">專門收藏你贏得最靚嘅 CRT / Silver Bullet 經典圖。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Apple Pencil Color-Coding System -->
+        <div class="g-title-bar">三、職業級 Apple Pencil 5 色編碼系統（覆盤效率倍增）</div>
+        <div class="g-card p-3.5 flex-1 flex flex-col justify-between">
+          <p class="text-[9px] leading-relaxed mb-2.5" style="color: var(--pg-text-muted);">
+            喺 GoodNotes / Notability 寫字同喺 TradingView 截圖上畫線時，固定使用以下 <strong style="color: var(--pg-text);">5 隻筆色</strong>。一個月後快速掃描頁面，你唔使逐隻字睇，單靠顏色比例就即刻知道自己呢個月守唔守紀律！
+          </p>
+          <div class="grid grid-cols-5 gap-2.5">
+            <div class="g-card-alt p-2.5 text-center">
+              <div class="w-7 h-7 rounded-full mx-auto mb-1.5 border-2 border-white/20 shadow" style="background: #E2E8F0;"></div>
+              <div class="text-[9.5px] font-bold">白 / 深灰筆</div>
+              <div class="font-mono-num text-[7.5px] mt-0.5" style="color: var(--pg-text-dim);">NEUTRAL</div>
+              <p class="text-[8px] mt-1 leading-snug" style="color: var(--pg-text-muted);">日常數據、價位、時間、手數、一般客觀描述。</p>
+            </div>
+            <div class="g-card-alt p-2.5 text-center">
+              <div class="w-7 h-7 rounded-full mx-auto mb-1.5 border-2 border-white/20 shadow" style="background: #38BDF8;"></div>
+              <div class="text-[9.5px] font-bold" style="color: var(--pg-accent);">天藍筆</div>
+              <div class="font-mono-num text-[7.5px] mt-0.5" style="color: var(--pg-accent);">HTF / STRUCTURE</div>
+              <p class="text-[8px] mt-1 leading-snug" style="color: var(--pg-text-muted);">圈選品種/時段、畫 CRT 高低點、DOL 與結構線。</p>
+            </div>
+            <div class="g-card-alt p-2.5 text-center">
+              <div class="w-7 h-7 rounded-full mx-auto mb-1.5 border-2 border-white/20 shadow" style="background: #34D399;"></div>
+              <div class="text-[9.5px] font-bold" style="color: var(--pg-green);">翠綠筆</div>
+              <div class="font-mono-num text-[7.5px] mt-0.5" style="color: var(--pg-green);">WIN / TP / EDGE</div>
+              <p class="text-[8px] mt-1 leading-snug" style="color: var(--pg-text-muted);">標記進場位、TP1–TP3 達標、正數 Net R 與做得好。</p>
+            </div>
+            <div class="g-card-alt p-2.5 text-center">
+              <div class="w-7 h-7 rounded-full mx-auto mb-1.5 border-2 border-white/20 shadow" style="background: #F87171;"></div>
+              <div class="text-[9.5px] font-bold" style="color: var(--pg-red);">警示紅筆</div>
+              <div class="font-mono-num text-[7.5px] mt-0.5" style="color: var(--pg-red);">SL / ERROR / TAX</div>
+              <p class="text-[8px] mt-1 leading-snug" style="color: var(--pg-text-muted);">標記 SL 止蝕、MAE 浮虧、FOMO 失誤同負情緒稅。</p>
+            </div>
+            <div class="g-card-alt p-2.5 text-center">
+              <div class="w-7 h-7 rounded-full mx-auto mb-1.5 border-2 border-white/20 shadow" style="background: #F59E0B;"></div>
+              <div class="text-[9.5px] font-bold" style="color: var(--pg-gold);">金黃螢光筆</div>
+              <div class="font-mono-num text-[7.5px] mt-0.5" style="color: var(--pg-gold);">KEY LESSON</div>
+              <p class="text-[8px] mt-1 leading-snug" style="color: var(--pg-text-muted);">Highlight A+ 經典進場區 (FVG/OB) 同每週金句。</p>
+            </div>
+          </div>
+
+          <!-- iPad Pro Workflow: Split View & Outline/Bookmarks -->
+          <div class="grid grid-cols-2 gap-2.5 mt-3">
+            <div class="p-2.5 rounded-lg" style="background: var(--pg-accent-soft); border: 1px solid var(--pg-accent);">
+              <div class="text-[9px] font-extrabold mb-0.5" style="color: var(--pg-accent);">📱 iPad 進階技巧 1：Split View 分屏工作流</div>
+              <p class="text-[8px] leading-snug" style="color: var(--pg-text);">
+                開盤時用 iPad <strong>Split View（左 TradingView、右 GoodNotes）</strong>，喺 TradingView 按「相機掣 → 複製影像」直接雙指長按貼入日誌，3 秒完成貼圖並即時用筆標註！
+              </p>
+            </div>
+            <div class="p-2.5 rounded-lg" style="background: var(--pg-gold-soft); border: 1px solid var(--pg-gold);">
+              <div class="text-[9px] font-extrabold mb-0.5" style="color: var(--pg-gold);">🔖 iPad 進階技巧 2：大綱 (Outline) 與書籤管理</div>
+              <p class="text-[8px] leading-snug" style="color: var(--pg-text);">
+                喺 GoodNotes 幫每個月嘅<strong>「交易總帳目頁」</strong>同埋<strong>「最靚 A+ 經典單」</strong>加入「大綱 / 書籤」（如 <span class="font-mono-num font-bold">2027-01 Ledger</span>），年底重溫一秒直達唔使慢慢翻頁！
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="g-footer">
+          <span class="font-mono-num">2027 TRADING JOURNAL USER GUIDELINE · PAGE 02 / 08</span>
+          <span class="g-designer">Designed by Louis Chu</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3 (NEW): COMBINING FULL PLANNER + SINGLE TRADE TEMPLATE        -->
+    <!-- =================================================================== -->
+    <div class="page-slot">
+      <section id="guide-p3" class="guide-page theme-dark">
+        <div class="g-header">
+          <div>
+            <span class="font-mono-num text-[9px] font-bold" style="color: var(--pg-gold);">CHAPTER 02</span>
+            <h2 class="text-[15px] font-extrabold leading-tight">雙劍合璧：完整手帳 (Hyperlink) × 單款交易頁模板組合攻略</h2>
+          </div>
+          <a href="#guide-p1" class="g-badge no-underline font-mono-num" style="background: var(--pg-surface-alt); color: var(--pg-text-muted); border: 1px solid var(--pg-border);">↑ 回目錄</a>
+        </div>
+
+        <!-- Visual Concept Diagram: HQ + Ammo Supply -->
+        <div class="g-title-bar">一、核心概念：「策略總部（完整手帳）」＋「無限子彈庫（單款模板）」</div>
+        <div class="g-card p-3 mb-3.5">
+          <svg viewBox="0 0 650 132" class="w-full h-auto">
+            <defs>
+              <marker id="arrow-combo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+              </marker>
+            </defs>
+
+            <!-- Left Box: Full Planner HQ -->
+            <rect x="6" y="10" width="248" height="112" rx="8" fill="var(--pg-bg)" stroke="#38BDF8" stroke-width="1.6"/>
+            <rect x="16" y="20" width="112" height="16" rx="4" fill="rgba(56,189,248,0.16)"/>
+            <text x="22" y="31" fill="#38BDF8" font-size="8.5" font-weight="800" font-family="JetBrains Mono">HQ · 完整手帳 PDF</text>
+            <text x="16" y="53" fill="var(--pg-text)" font-size="11.5" font-weight="800">你的 2027 交易總部</text>
+            <text x="16" y="70" fill="var(--pg-text-muted)" font-size="8.5">• 內置 8 大可點擊 Hyperlink 頁籤</text>
+            <text x="16" y="84" fill="var(--pg-text-muted)" font-size="8.5">• 集中存放：風控規則、月曆、週覆盤</text>
+            <text x="16" y="98" fill="var(--pg-text-muted)" font-size="8.5">• 核心樞紐：盤前計劃 + 交易總帳目</text>
+            <text x="16" y="113" fill="#34D399" font-size="8" font-weight="700">✓ 複製內頁時會完整保留跳轉功能</text>
+
+            <!-- Center Bridge -->
+            <line x1="258" y1="54" x2="392" y2="54" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-combo)"/>
+            <line x1="392" y1="78" x2="258" y2="78" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-sky)"/>
+            <rect x="275" y="40" width="100" height="17" rx="8" fill="var(--pg-surface)" stroke="#F59E0B" stroke-width="1"/>
+            <text x="325" y="51" text-anchor="middle" fill="#F59E0B" font-size="8" font-weight="800">隨時按「+」插頁</text>
+            <rect x="275" y="70" width="100" height="17" rx="8" fill="var(--pg-surface)" stroke="#38BDF8" stroke-width="1"/>
+            <text x="325" y="81" text-anchor="middle" fill="#38BDF8" font-size="8" font-weight="800">15 秒過數回總帳目</text>
+
+            <!-- Right Box: Single Template Ammo -->
+            <rect x="396" y="10" width="248" height="112" rx="8" fill="var(--pg-bg)" stroke="#F59E0B" stroke-width="1.6"/>
+            <rect x="406" y="20" width="128" height="16" rx="4" fill="rgba(245,158,11,0.16)"/>
+            <text x="412" y="31" fill="#F59E0B" font-size="8.5" font-weight="800" font-family="JetBrains Mono">AMMO · 單款交易頁模板</text>
+            <text x="406" y="53" fill="var(--pg-text)" font-size="11.5" font-weight="800">無限擴充嘅子彈庫</text>
+            <text x="406" y="70" fill="var(--pg-text-muted)" font-size="8.5">• 存入 GoodNotes「筆記本範本庫」</text>
+            <text x="406" y="84" fill="var(--pg-text-muted)" font-size="8.5">• 支援跨方向混搭（橫向手帳插直向2頁）</text>
+            <text x="406" y="98" fill="var(--pg-text-muted)" font-size="8.5">• 亦可獨立開按月紀錄本，無限拉新頁</text>
+            <text x="406" y="113" fill="#F59E0B" font-size="8" font-weight="700">✓ 唔受頁數限制，極致輕量順暢</text>
+          </svg>
+        </div>
+
+        <!-- Two Workflows Side-by-Side -->
+        <div class="g-title-bar">二、2 種最強實戰組合玩法（按你嘅交易頻率任揀）</div>
+        <div class="grid grid-cols-2 gap-3 mb-3.5">
+          <!-- Workflow 1 -->
+          <div class="g-card p-3 flex flex-col justify-between" style="border-top: 3px solid var(--pg-accent);">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="g-badge font-mono-num" style="background: var(--pg-accent-soft); color: var(--pg-accent);">玩法一 · 最推薦</span>
+                <span class="text-[8px] font-bold" style="color: var(--pg-text-dim);">每週 3–15 單</span>
+              </div>
+              <div class="text-[11.5px] font-extrabold mb-1">一站式混搭法（全部集中同一本）</div>
+              <p class="text-[8.5px] leading-relaxed mb-2.5" style="color: var(--pg-text-muted);">
+                想將所有盤前計劃、覆盤同交易紀錄集中喺同一本 <span class="font-mono-num font-semibold" style="color: var(--pg-text);">2027 Trading Journal</span> 內隨時跳轉查閱，用呢招最順手：
+              </p>
+
+              <div class="space-y-2 text-[8.5px]">
+                <div class="g-card-alt p-2 flex items-start gap-2">
+                  <span class="g-callout-num">1</span>
+                  <div>
+                    <strong style="color: var(--pg-text);">匯入「完整手帳 PDF」做主本：</strong>
+                    <div style="color: var(--pg-text-muted);">直接打開成為 2027 主筆記本，保留所有頂部 Hyperlink。</div>
+                  </div>
+                </div>
+                <div class="g-card-alt p-2 flex items-start gap-2">
+                  <span class="g-callout-num">2</span>
+                  <div>
+                    <strong style="color: var(--pg-text);">將「單款交易頁」存入範本庫：</strong>
+                    <div style="color: var(--pg-text-muted);">喺 GoodNotes 去 <strong style="color: var(--pg-accent);">齒輪設定 → 筆記本範本 → 匯入</strong>，建議存埋「直向 2 頁版」做深度覆盤專用。</div>
+                  </div>
+                </div>
+                <div class="g-card-alt p-2 flex items-start gap-2">
+                  <span class="g-callout-num">3</span>
+                  <div>
+                    <strong style="color: var(--pg-text);">靈活加頁（同向複製 / 跨向插頁）：</strong>
+                    <div style="color: var(--pg-text-muted);">想保留頂部頁籤 → <strong>複製 (Duplicate)</strong> 主本內空白交易頁；大單想貼 3 張大圖 → 按右上角 <strong class="font-mono-num">+</strong> 插入「直向 2 頁模板」！</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workflow 2 -->
+          <div class="g-card p-3 flex flex-col justify-between" style="border-top: 3px solid var(--pg-gold);">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="g-badge font-mono-num" style="background: var(--pg-gold-soft); color: var(--pg-gold);">玩法二 · 高頻專屬</span>
+                <span class="text-[8px] font-bold" style="color: var(--pg-text-dim);">每月 30 單以上</span>
+              </div>
+              <div class="text-[11.5px] font-extrabold mb-1">雙本分流法（防止單本過大變慢）</div>
+              <p class="text-[8.5px] leading-relaxed mb-2.5" style="color: var(--pg-text-muted);">
+                如果你每個月做 30–60 單、每頁貼好多張高清 TradingView 圖，將手帳分開 A、B 兩本可以確保 iPad 永遠極速流暢：
+              </p>
+
+              <div class="space-y-2 text-[8.5px]">
+                <div class="g-card-alt p-2 flex items-start gap-2">
+                  <span class="g-callout-num" style="background: var(--pg-gold);">A</span>
+                  <div>
+                    <strong style="color: var(--pg-text);">A 本（完整手帳）＝ 策略與數據總部：</strong>
+                    <div style="color: var(--pg-text-muted);">只放風控規則、月曆、每週覆盤、盤前計劃、<strong>交易總帳目 (Trade Ledger)</strong> 同 Playbook，長年保持輕巧。</div>
+                  </div>
+                </div>
+                <div class="g-card-alt p-2 flex items-start gap-2">
+                  <span class="g-callout-num" style="background: var(--pg-gold);">B</span>
+                  <div>
+                    <strong style="color: var(--pg-text);">B 本（單款模板）＝ 按月交易紀錄本：</strong>
+                    <div style="color: var(--pg-text-muted);">用「單款交易頁模板」直接開新筆記本（如 <span class="font-mono-num font-bold">2027-01 Trades</span>），每次向右拉加新頁就自動生成一張全新交易頁。</div>
+                  </div>
+                </div>
+                <div class="g-card-alt p-2 flex items-start gap-2">
+                  <span class="g-callout-num" style="background: var(--pg-green);">⇄</span>
+                  <div>
+                    <strong style="color: var(--pg-text);">雙本連動關鍵（15 秒過數）：</strong>
+                    <div style="color: var(--pg-text-muted);">喺 B 本寫完單筆紀錄後，切去 A 本嘅 <strong>Trade Ledger</strong> 過數；月底只睇 A 本總帳目就完成覆盤，唔使翻 B 本！</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Golden Tip (Blank Master) + Quick Comparison Table -->
+        <div class="g-title-bar">三、防呆黃金鐵律與快速選擇對照表</div>
+        <div class="flex-1 flex flex-col justify-between gap-2.5">
+          <!-- Golden Rule Callout -->
+          <div class="p-3 rounded-lg flex items-start gap-3" style="background: var(--pg-gold-soft); border: 1.5px solid var(--pg-gold);">
+            <div class="text-lg leading-none mt-0.5">⚠️</div>
+            <div class="text-[8.5px] leading-relaxed">
+              <div class="text-[10px] font-extrabold mb-0.5" style="color: var(--pg-gold);">必記鐵律：永遠保留「空白母版頁」（Blank Master Rule）</div>
+              <p style="color: var(--pg-text);">
+                用完整手帳時，<strong>千祈唔好直接喺原本唯一嗰頁空白嘅「盤前頁 / 週覆盤頁 / 交易頁」上面寫花佢！</strong>每次需要新頁時，點右上角 <span class="font-mono-num font-bold">「⋯ → 複製頁面 (Duplicate)」</span>，喺複製出嚟嗰頁先開始寫。咁樣成個 2027 年都唔會用完空白頁，而且每一頁複製出嚟嘅 Hyperlink 頁籤都會 100% 正常運作！
+              </p>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="g-card p-2.5">
+            <table class="w-full border-collapse text-[8.5px]">
+              <thead>
+                <tr style="background: var(--pg-surface-alt); color: var(--pg-text-muted);">
+                  <th class="text-left p-1.5 border" style="border-color: var(--pg-border); width: 22%;">比較項目</th>
+                  <th class="text-left p-1.5 border" style="border-color: var(--pg-border); width: 39%; color: var(--pg-accent);">玩法一：一站式混搭法</th>
+                  <th class="text-left p-1.5 border" style="border-color: var(--pg-border); width: 39%; color: var(--pg-gold);">玩法二：雙本分流法</th>
+                </tr>
+              </thead>
+              <tbody style="color: var(--pg-text-muted);">
+                <tr>
+                  <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">適合交易頻率</td>
+                  <td class="p-1.5 border" style="border-color: var(--pg-border);">波段 / 日內精選（每週 3–15 單）</td>
+                  <td class="p-1.5 border" style="border-color: var(--pg-border);">高頻日內 / Scalping（每月 30+ 單）</td>
+                </tr>
+                <tr>
+                  <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">Hyperlink 體驗</td>
+                  <td class="p-1.5 border" style="border-color: var(--pg-border);">★★★★★ 單本內一按跳轉全部頁面</td>
+                  <td class="p-1.5 border" style="border-color: var(--pg-border);">★★★★☆ A 本內跳轉，配合 iPad 分屏開 B 本</td>
+                </tr>
+                <tr>
+                  <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">最佳橫直配搭</td>
+                  <td class="p-1.5 border" style="border-color: var(--pg-border);">平日複製橫向 1 頁，大單插直向 2 頁大圖</td>
+                  <td class="p-1.5 border" style="border-color: var(--pg-border);">A 本用橫向，B 本可自由按月揀橫向或直向</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="g-footer">
+          <span class="font-mono-num">2027 TRADING JOURNAL USER GUIDELINE · PAGE 03 / 08</span>
+          <span class="g-designer">Designed by Louis Chu</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: ANATOMY OF THE TRADE EXECUTION PAGE (SVG CALLOUT MAP)       -->
+    <!-- =================================================================== -->
+    <div class="page-slot">
+      <section id="guide-p4" class="guide-page theme-dark">
+        <div class="g-header">
+          <div>
+            <span class="font-mono-num text-[9px] font-bold" style="color: var(--pg-accent);">CHAPTER 03</span>
+            <h2 class="text-[15px] font-extrabold leading-tight">核心交易紀錄頁全解剖（每個欄位點填最有效）</h2>
+          </div>
+          <a href="#guide-p1" class="g-badge no-underline font-mono-num" style="background: var(--pg-surface-alt); color: var(--pg-text-muted); border: 1px solid var(--pg-border);">↑ 回目錄</a>
+        </div>
+
+        <!-- Visual SVG Blueprint of the Landscape Trade Page with Callout Numbers -->
+        <div class="g-card p-3 mb-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[9.5px] font-bold" style="color: var(--pg-accent);">版面結構視覺解剖圖（橫向 1 頁版示意・直向版包含相同 7 大模塊）</span>
+            <span class="font-mono-num text-[8px]" style="color: var(--pg-text-dim);">ZONES ① — ⑦</span>
+          </div>
+          <svg viewBox="0 0 660 255" class="w-full h-auto">
+            <!-- Outer Page Frame -->
+            <rect x="4" y="4" width="652" height="247" rx="8" fill="var(--pg-bg)" stroke="var(--pg-border-strong)" stroke-width="1.5"/>
+
+            <!-- Zone 1: Top Header -->
+            <rect x="14" y="14" width="632" height="36" rx="5" fill="var(--pg-surface)" stroke="#38BDF8" stroke-width="1.4"/>
+            <text x="24" y="29" fill="var(--pg-text)" font-size="8.5" font-weight="700">Date · Mon-Sun · #編號 · LONG / SHORT · WIN/LOSS/BE · News Y/N</text>
+            <text x="24" y="42" fill="var(--pg-text-muted)" font-size="8">Asset: XAUUSD EURUSD HS50 NQ DJI S&amp;P500  |  KZ: Asia / HK / LDN / NY AM / PM  |  時間 __:__→__:__  |  Grade A+/A/B/C</text>
+            <circle cx="634" cy="24" r="9.5" fill="#38BDF8"/>
+            <text x="634" y="27.5" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="JetBrains Mono">1</text>
+
+            <!-- Zone 2: MTFA (Left Top) -->
+            <rect x="14" y="58" width="310" height="62" rx="5" fill="var(--pg-surface)" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="24" y="72" fill="#38BDF8" font-size="8.5" font-weight="700">MTFA 多時間週期漏斗分析</text>
+            <rect x="24" y="78" width="290" height="11" rx="2" fill="var(--pg-surface-alt)"/>
+            <text x="28" y="86" fill="var(--pg-text-muted)" font-size="7.5">HTF [W / D / 4H] — Bias / DOL / CRT Range</text>
+            <rect x="24" y="92" width="290" height="11" rx="2" fill="var(--pg-surface-alt)"/>
+            <text x="28" y="100" fill="var(--pg-text-muted)" font-size="7.5">MTF [1H / 15m] — PO3 / POI / BSL-SSL</text>
+            <rect x="24" y="106" width="290" height="11" rx="2" fill="var(--pg-surface-alt)"/>
+            <text x="28" y="114" fill="var(--pg-text-muted)" font-size="7.5">LTF [5m / 1m] — Sweep → MSS/CISD → FVG/OB</text>
+            <circle cx="312" cy="69" r="9.5" fill="#38BDF8"/>
+            <text x="312" y="72.5" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="JetBrains Mono">2</text>
+
+            <!-- Zone 3: Checklist (Left Mid) -->
+            <rect x="14" y="126" width="310" height="52" rx="5" fill="var(--pg-surface)" stroke="#F59E0B" stroke-width="1.2"/>
+            <text x="24" y="140" fill="#F59E0B" font-size="8.5" font-weight="700">ICT / SMC / CRT Checklist (___/7)</text>
+            <text x="24" y="154" fill="var(--pg-text-muted)" font-size="7.5">☐ CRT [W/D/4H/1H]   ☐ Liq Sweep   ☐ PO3/AMD   ☐ MSS/CISD</text>
+            <text x="24" y="168" fill="var(--pg-text-muted)" font-size="7.5">☐ PD Array (FVG/OB) ☐ P/D Zone    ☐ SMT       Bias + Limit/Market</text>
+            <circle cx="312" cy="137" r="9.5" fill="#F59E0B"/>
+            <text x="312" y="140.5" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="JetBrains Mono">3</text>
+
+            <!-- Zone 4: 3-TP Execution & MAE/MFE (Left Bottom) -->
+            <rect x="14" y="184" width="310" height="58" rx="5" fill="var(--pg-surface)" stroke="#34D399" stroke-width="1.4"/>
+            <text x="24" y="198" fill="#34D399" font-size="8.5" font-weight="700">3-TP 風控表 + Plan R / Net R / 情緒稅 + MAE / MFE</text>
+            <text x="24" y="211" fill="var(--pg-text-muted)" font-size="7.5">Entry | SL | Risk | Lots  →  TP1 / TP2 / TP3 (價位・比例・單注R・依據)</text>
+            <rect x="24" y="218" width="290" height="17" rx="3" fill="var(--pg-surface-alt)"/>
+            <text x="30" y="229" fill="#F59E0B" font-size="7.5" font-weight="700">Plan R  |  Net R  |  情緒稅  |  MAE 浮虧  |  MFE 最高  |  Net P&amp;L</text>
+            <circle cx="312" cy="195" r="9.5" fill="#34D399"/>
+            <text x="312" y="198.5" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="JetBrains Mono">4</text>
+
+            <!-- Zone 5: Chart 1 (Right Top) -->
+            <rect x="332" y="58" width="314" height="58" rx="5" fill="var(--pg-surface)" stroke="#A78BFA" stroke-width="1.2" stroke-dasharray="4 2"/>
+            <text x="342" y="72" fill="#A78BFA" font-size="8.5" font-weight="700">Chart 1 · HTF / 進場前分析截圖 (Before)</text>
+            <text x="489" y="96" text-anchor="middle" fill="var(--pg-text-dim)" font-size="8" font-family="JetBrains Mono">[ Paste TradingView HTF / MTF Screenshot ]</text>
+            <circle cx="634" cy="69" r="9.5" fill="#A78BFA"/>
+            <text x="634" y="72.5" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="JetBrains Mono">5</text>
+
+            <!-- Zone 6: Chart 2 (Right Mid) -->
+            <rect x="332" y="122" width="314" height="58" rx="5" fill="var(--pg-surface)" stroke="#A78BFA" stroke-width="1.2" stroke-dasharray="4 2"/>
+            <text x="342" y="136" fill="#A78BFA" font-size="8.5" font-weight="700">Chart 2 · LTF / 3 注平倉覆盤截圖 (After)</text>
+            <text x="489" y="160" text-anchor="middle" fill="var(--pg-text-dim)" font-size="8" font-family="JetBrains Mono">[ Paste 15m/5m/1m TP1–TP3 Execution Result ]</text>
+            <circle cx="634" cy="133" r="9.5" fill="#A78BFA"/>
+            <text x="634" y="136.5" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="JetBrains Mono">6</text>
+
+            <!-- Zone 7: Pre-Trade State & Psych Review (Right Bottom) -->
+            <rect x="332" y="186" width="314" height="56" rx="5" fill="var(--pg-surface)" stroke="#F87171" stroke-width="1.2"/>
+            <text x="342" y="200" fill="#F87171" font-size="8.5" font-weight="700">盤前身心狀態 + 心態標籤 + 覆盤心得</text>
+            <text x="342" y="213" fill="var(--pg-text-muted)" font-size="7.5">盤前: 滿血/一般/疲倦 | 平靜/心急/剛輸想追/分心</text>
+            <text x="342" y="226" fill="var(--pg-text-muted)" font-size="7.5">✓ 做得好 (1–2 句)   ★ 改進點 / 情緒稅檢討 (1–2 句)</text>
+            <circle cx="634" cy="197" r="9.5" fill="#F87171"/>
+            <text x="634" y="200.5" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="800" font-family="JetBrains Mono">7</text>
+          </svg>
+        </div>
+
+        <!-- Detailed Callout Explanations -->
+        <div class="flex-1 grid grid-cols-2 gap-2.5">
+          <!-- Callout 1 (FIXED) -->
+          <div class="g-card p-2.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="g-callout-num">1</span>
+              <span class="text-[10px] font-bold">頂部快圈欄、精確時間與 Grade</span>
+            </div>
+            <p class="text-[8.5px] leading-relaxed" style="color: var(--pg-text-muted);">
+              全程用筆圈選日期、星期、方向、品種與 Kill Zone。<strong style="color: var(--pg-text);">必填「進場→平倉時間」</strong>（如 <span class="font-mono-num">22:15→23:02</span>），一個月後就會搵出你最賺錢嘅黃金 60 分鐘；Grade 請嚴格按 <strong style="color: var(--pg-accent);">第 6 頁客觀評級表</strong> 圈選！
+            </p>
+          </div>
+
+          <!-- Callout 2 -->
+          <div class="g-card p-2.5">
+            <div class="flex items-center gap-2 mb-1">
+          <!-- Callout 4 (FIXED PAGE REF) -->
+          <div class="g-card p-2.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="g-callout-num" style="background: var(--pg-green);">4</span>
+              <span class="text-[10px] font-bold">3 注平倉、BE 規則與 MAE/MFE</span>
+            </div>
+            <p class="text-[8.5px] leading-relaxed" style="color: var(--pg-text-muted);">
+              喺表頭先圈定今單嘅 <strong style="color: var(--pg-text);">BE 規則 (TP1 / MSS / 無)</strong>，避免臨場猶豫。每注平倉記低比例同依據（如 50% EQ、相反流動性）。詳細 MAE/MFE、情緒稅與 3-TP 計數公式請睇 <strong style="color: var(--pg-gold);">第 5–6 頁</strong>。
+            </p>
+          </div>
+
+          <!-- Callout 3 -->
+          <div class="g-card p-2.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="g-callout-num" style="background: var(--pg-gold);">3</span>
+              <span class="text-[10px] font-bold">Checklist + CRT 級別 + 掛單方式</span>
+            </div>
+            <p class="text-[8.5px] leading-relaxed" style="color: var(--pg-text-muted);">
+              落單前至少符合 <strong style="color: var(--pg-text);">4/7 項</strong>先叫合理交易。剔選 CRT 時順手圈埋 <span class="font-mono-num font-bold">W / D / 4H / 1H</span>，知道自己做緊邊級大蠟燭反轉。右下角圈選 <strong style="color: var(--pg-text);">Limit</strong> 定 <strong style="color: var(--pg-text);">Market</strong>，覆盤時比較兩種進場邊種更穩陣。
+            </p>
+          </div>
+
+          <!-- Callout 4 -->
+          <div class="g-card p-2.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="g-callout-num" style="background: var(--pg-green);">4</span>
+              <span class="text-[10px] font-bold">3 注平倉、BE 規則與 MAE/MFE</span>
+            </div>
+            <p class="text-[8.5px] leading-relaxed" style="color: var(--pg-text-muted);">
+              喺表頭先圈定今單嘅 <strong style="color: var(--pg-text);">BE 規則 (TP1 / MSS / 無)</strong>，避免臨場猶豫。每注平倉記低比例同依據（如 50% EQ、相反流動性）。詳細 MAE/MFE 同情緒稅計法請睇 <strong style="color: var(--pg-gold);">第 4 頁圖解</strong>。
+            </p>
+          </div>
+
+          <!-- Callout 5 & 6 -->
+          <div class="g-card p-2.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="g-callout-num" style="background: var(--pg-purple);">5</span>
+              <span class="g-callout-num" style="background: var(--pg-purple);">6</span>
+              <span class="text-[10px] font-bold">Before &amp; After 雙圖（直向版升級 3 圖）</span>
+            </div>
+            <p class="text-[8.5px] leading-relaxed" style="color: var(--pg-text-muted);">
+              <strong>Chart 1</strong> 最好喺剛進場時截圖，防止「事後諸葛亮」；<strong>Chart 2</strong> 喺成單平倉後（甚至多等 30 分鐘睇完 MFE）先截圖，用綠筆畫出 TP1–TP3 位置，紅筆圈出 MAE 最低點。
+            </p>
+          </div>
+
+          <!-- Callout 7 -->
+          <div class="g-card p-2.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="g-callout-num" style="background: var(--pg-red);">7</span>
+              <span class="text-[10px] font-bold">盤前身心狀態 &amp; 2 句覆盤法則</span>
+            </div>
+            <p class="text-[8.5px] leading-relaxed" style="color: var(--pg-text-muted);">
+              <strong style="color: var(--pg-red);">關鍵：盤前狀態必須喺落單前圈！</strong> 如果發現自己成日喺「疲倦」或「剛輸想追」時輸錢，呢行數據就可以幫你立下鐵律（例如疲倦時手數減半或停手）。覆盤只寫最有價值嘅 1–2 句。
+            </p>
+          </div>
+        </div>
+
+        <footer class="g-footer">
+          <span class="font-mono-num">2027 TRADING JOURNAL USER GUIDELINE · PAGE 04 / 08</span>
+          <span class="g-designer">Designed by Louis Chu</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: MASTERING 3-TP, MAE/MFE, EMOTION TAX + REAL EXAMPLE         -->
+    <!-- =================================================================== -->
+    <div class="page-slot">
+      <section id="guide-p5" class="guide-page theme-dark">
+        <div class="g-header">
+          <div>
+            <span class="font-mono-num text-[9px] font-bold" style="color: var(--pg-gold);">CHAPTER 04</span>
+            <h2 class="text-[15px] font-extrabold leading-tight">職業數據實戰圖解：3-TP、MAE/MFE、情緒稅與填寫範例</h2>
+          </div>
+          <a href="#guide-p1" class="g-badge no-underline font-mono-num" style="background: var(--pg-surface-alt); color: var(--pg-text-muted); border: 1px solid var(--pg-border);">↑ 回目錄</a>
+        </div>
+
+        <!-- Visual Chart: MAE / MFE & 3-TP Price Action Diagram -->
+        <div class="g-title-bar">一、一圖睇明 MAE（最大浮虧）、MFE（最高浮盈）與 3 注分批平倉</div>
+        <div class="g-card p-3 mb-3.5">
+          <svg viewBox="0 0 650 182" class="w-full h-auto">
+            <!-- Grid lines -->
+            <line x1="45" y1="22" x2="635" y2="22" stroke="var(--pg-border)" stroke-dasharray="3 3"/>
+            <line x1="45" y1="54" x2="635" y2="54" stroke="var(--pg-border)" stroke-dasharray="3 3"/>
+            <line x1="45" y1="88" x2="635" y2="88" stroke="var(--pg-border)" stroke-dasharray="3 3"/>
+            <line x1="45" y1="126" x2="635" y2="126" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 3"/>
+            <line x1="45" y1="164" x2="635" y2="164" stroke="#F87171" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+            <!-- Left Labels -->
+            <text x="6" y="25" fill="#34D399" font-size="8" font-weight="700" font-family="JetBrains Mono">+4.2R</text>
+            <text x="6" y="57" fill="#34D399" font-size="8" font-weight="700" font-family="JetBrains Mono">+3.5R</text>
+            <text x="6" y="91" fill="#38BDF8" font-size="8" font-weight="700" font-family="JetBrains Mono">+1.5R</text>
+            <text x="6" y="129" fill="#38BDF8" font-size="8" font-weight="700" font-family="JetBrains Mono">ENTRY</text>
+            <text x="6" y="167" fill="#F87171" font-size="8" font-weight="700" font-family="JetBrains Mono">SL -1R</text>
+
+            <!-- MAE Shaded Zone -->
+            <rect x="115" y="126" width="60" height="16" fill="rgba(248,113,113,0.18)"/>
+            <!-- Price Path -->
+            <path d="M 55 150 L 85 110 L 115 126 L 145 142 L 195 104 L 245 88 L 285 106 L 360 66 L 415 54 L 455 70 L 535 22 L 585 45 L 625 36"
+                  fill="none" stroke="var(--pg-text)" stroke-width="2.4" stroke-linejoin="round"/>
+
+            <!-- Entry Dot -->
+            <circle cx="115" cy="126" r="4.5" fill="#38BDF8"/>
+            <rect x="64" y="129" width="46" height="15" rx="3" fill="#38BDF8"/>
+            <text x="87" y="139" text-anchor="middle" fill="#0F172A" font-size="7.5" font-weight="800">進場 Entry</text>
+
+            <!-- MAE Dot & Callout -->
+            <circle cx="145" cy="142" r="4.5" fill="#F87171"/>
+            <line x1="145" y1="142" x2="145" y2="126" stroke="#F87171" stroke-width="1.5"/>
+            <rect x="155" y="138" width="112" height="20" rx="4" fill="var(--pg-surface-alt)" stroke="#F87171" stroke-width="1"/>
+            <text x="211" y="150.5" text-anchor="middle" fill="#F87171" font-size="8" font-weight="700">MAE = -0.35R (最大浮虧)</text>
+
+            <!-- TP1 Dot -->
+            <circle cx="245" cy="88" r="5" fill="#34D399"/>
+            <rect x="200" y="61" width="94" height="21" rx="4" fill="var(--pg-surface-alt)" stroke="#34D399" stroke-width="1"/>
+            <text x="247" y="74" text-anchor="middle" fill="#34D399" font-size="8" font-weight="700">TP1 (50%) +1.5R</text>
+            <text x="247" y="102" text-anchor="middle" fill="#F59E0B" font-size="7.5" font-weight="700">★ 觸及 TP1 → 推 SL 去 BE</text>
+
+            <!-- TP2 Dot -->
+            <circle cx="415" cy="54" r="5" fill="#34D399"/>
+            <rect x="358" y="28" width="108" height="20" rx="4" fill="var(--pg-surface-alt)" stroke="#34D399" stroke-width="1"/>
+            <text x="412" y="40.5" text-anchor="middle" fill="#34D399" font-size="8" font-weight="700">TP2 (30%) +3.5R (50% EQ)</text>
+
+            <!-- MFE & TP3 Dot -->
+            <circle cx="535" cy="22" r="5.5" fill="#F59E0B"/>
+            <rect x="488" y="34" width="142" height="28" rx="4" fill="var(--pg-surface-alt)" stroke="#F59E0B" stroke-width="1.2"/>
+            <text x="559" y="46" text-anchor="middle" fill="#F59E0B" font-size="8" font-weight="800">TP3 (20%) +4.0R (DOL)</text>
+            <text x="559" y="57" text-anchor="middle" fill="#34D399" font-size="7.5" font-weight="700">MFE 最高見過 +4.2R</text>
+          </svg>
+          <div class="grid grid-cols-2 gap-3 mt-2 pt-2 border-t text-[8.5px]" style="border-color: var(--pg-border); color: var(--pg-text-muted);">
+            <div>
+              <strong style="color: var(--pg-red);">MAE 幫你優化止蝕 (SL)：</strong>紀錄 30 單後，如果發現贏錢嘅單 85% 都唔會回撤超過 <span class="font-mono-num">-0.4R</span>，代表你可以收窄 SL，盈虧比即時跳升！
+            </div>
+            <div>
+              <strong style="color: var(--pg-green);">MFE 幫你優化 3 注比例：</strong>如果大部分單嘅 MFE 都去到 <span class="font-mono-num">+4R</span>，但你 TP1 太早平咗 70%，就應該調低 TP1 比例，把倉位留俾 TP2/TP3。
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Emotion Tax Visual Formula -->
+        <div class="g-title-bar">二、點計「情緒稅 (Emotion Tax)」？分清策略問題定心態問題</div>
+        <div class="g-card p-3 mb-3.5">
+          <div class="grid grid-cols-12 gap-2 items-center text-center">
+            <div class="col-span-3 g-card-alt p-2">
+              <div class="text-[8px] font-bold" style="color: var(--pg-accent);">Plan R (跟足計劃應得)</div>
+              <div class="font-mono-num text-[15px] font-extrabold mt-0.5" style="color: var(--pg-text);">+2.60 R</div>
+              <div class="text-[7.5px]" style="color: var(--pg-text-dim);">按原定 TP1/2/3 結算</div>
+            </div>
+            <div class="col-span-1 font-mono-num text-lg font-black" style="color: var(--pg-text-dim);">−</div>
+            <div class="col-span-3 g-card-alt p-2">
+              <div class="text-[8px] font-bold" style="color: var(--pg-gold);">Net R (實際落袋)</div>
+              <div class="font-mono-num text-[15px] font-extrabold mt-0.5" style="color: var(--pg-gold);">+0.90 R</div>
+              <div class="text-[7.5px]" style="color: var(--pg-text-dim);">因驚回調提早全平</div>
+            </div>
+            <div class="col-span-1 font-mono-num text-lg font-black" style="color: var(--pg-text-dim);">=</div>
+            <div class="col-span-4 p-2 rounded-lg" style="background: var(--pg-red-soft); border: 1.2px solid var(--pg-red);">
+              <div class="text-[8px] font-bold" style="color: var(--pg-red);">本單情緒稅 (Execution Error)</div>
+              <div class="font-mono-num text-[15px] font-extrabold mt-0.5" style="color: var(--pg-red);">-1.70 R</div>
+              <div class="text-[7.5px]" style="color: var(--pg-text);">策略無錯，係手痕交咗 1.7R 學費！</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Filled-in Realistic Example -->
+        <div class="g-title-bar">三、滿分填寫範例參考（實戰模擬：NQ · NY AM Silver Bullet）</div>
+        <div class="g-card p-3 flex-1 flex flex-col justify-between" style="border-color: var(--pg-accent);">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b text-[8.5px]" style="border-color: var(--pg-border);">
+            <div class="flex items-center gap-2">
+              <span class="font-mono-num font-bold px-1.5 py-0.5 rounded" style="background: var(--pg-accent-soft); color: var(--pg-accent);">#014</span>
+              <span class="font-mono-num font-bold">14/01/2027 (Thur)</span>
+              <span class="font-mono-num font-bold" style="color: var(--pg-gold);">NQ</span>
+              <span class="font-bold" style="color: var(--pg-green);">LONG · WIN</span>
+              <span>NY AM (<span class="font-mono-num">22:12→23:05</span>)</span>
+            </div>
+            <span class="font-mono-num font-bold px-2 py-0.5 rounded" style="background: var(--pg-gold-soft); color: var(--pg-gold);">Grade: A+</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 my-2 text-[8.5px]">
+            <div class="space-y-1.5">
+              <div class="g-card-alt p-2">
+                <div class="font-bold text-[8px]" style="color: var(--pg-accent);">MTFA 簡潔筆記範例：</div>
+                <div class="mt-0.5 leading-snug" style="color: var(--pg-text-muted);">
+                  • <strong>HTF (D/4H):</strong> 4H 掃 PDL + 4H CRT Low Sweep，睇上 PDH<br/>
+                  • <strong>MTF (1H/15m):</strong> 15m 跌入 Discount 區 + 1H OB，ES 創低但 NQ 唔創低 (SMT)<br/>
+                  • <strong>LTF (5m/1m):</strong> 22:05 掃 London Low → 1m CISD → 1m FVG <strong>Limit</strong> 掛單進場
+                </div>
+              </div>
+              <div class="g-card-alt p-2">
+                <div class="font-bold text-[8px]" style="color: var(--pg-gold);">Checklist 與盤前狀態：</div>
+                <div class="mt-0.5 leading-snug" style="color: var(--pg-text-muted);">
+                  ✓ <strong>6/7 項</strong>（CRT [4H] + Liq Sweep + PO3 + CISD + FVG + SMT）<br/>
+                  盤前狀態：<strong style="color: var(--pg-green);">滿血 / 平靜</strong>・BE 規則：<strong style="color: var(--pg-text);">到 TP1 推 BE</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="g-card-alt p-2 font-mono-num text-[8px]">
+                <div class="font-sans font-bold text-[8px] mb-1" style="color: var(--pg-green);">3-TP 分批執行結算範例（風險 0.5% / 總手數 4 MNQ）：</div>
+                <div class="space-y-0.5" style="color: var(--pg-text-muted);">
+                  <div>• <strong style="color: var(--pg-text);">TP1 (50% / 2手):</strong> +1.5R — Asia High 流動性 (推 BE)</div>
+                  <div>• <strong style="color: var(--pg-text);">TP2 (30% / 1手):</strong> +3.0R — 4H CRT 50% EQ</div>
+                  <div>• <strong style="color: var(--pg-text);">TP3 (20% / 1手):</strong> +4.2R — PDH (DOL 目標位)</div>
+                </div>
+                <div class="mt-1.5 pt-1 border-t flex justify-between font-bold" style="border-color: var(--pg-border);">
+                  <span style="color: var(--pg-gold);">Net R: +2.49R</span>
+                  <span style="color: var(--pg-green);">情緒稅: 0R</span>
+                  <span style="color: var(--pg-red);">MAE: -0.2R</span>
+                  <span style="color: var(--pg-accent);">MFE: +4.5R</span>
+                </div>
+              </div>
+              <div class="g-card-alt p-2">
+                <div class="font-bold text-[8px]" style="color: var(--pg-green);">覆盤金句：</div>
+                <div class="mt-0.5 leading-snug" style="color: var(--pg-text-muted);">
+                  「等足 22:00 後掃完流動性再掛 Limit，完全無追高；忍手無喺 +1R 全平，令 TP3 食盡大段利潤！」
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="g-footer">
+          <span class="font-mono-num">2027 TRADING JOURNAL USER GUIDELINE · PAGE 05 / 08</span>
+          <span class="g-designer">Designed by Louis Chu</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 6 (NEW): HK TRADER CHEAT SHEET (HKT KZ, SMT, GRADING, 3-TP)    -->
+    <!-- =================================================================== -->
+    <div class="page-slot">
+      <section id="guide-p6" class="guide-page theme-dark">
+        <div class="g-header">
+          <div>
+            <span class="font-mono-num text-[9px] font-bold" style="color: var(--pg-accent);">CHAPTER 05 · CHEAT SHEET</span>
+            <h2 class="text-[15px] font-extrabold leading-tight">香港交易員實戰速查卡：HKT 時段、SMT 配對、評級與計數公式</h2>
+          </div>
+          <a href="#guide-p1" class="g-badge no-underline font-mono-num" style="background: var(--pg-surface-alt); color: var(--pg-text-muted); border: 1px solid var(--pg-border);">↑ 回目錄</a>
+        </div>
+
+        <!-- Section 1: HKT Kill Zones & Silver Bullet Table -->
+        <div class="g-title-bar">一、香港時間 (HKT) Kill Zones 與 Silver Bullet 對照表（夏令／冬令）</div>
+        <div class="g-card p-2.5 mb-3">
+          <table class="w-full border-collapse text-[8.3px]">
+            <thead>
+              <tr style="background: var(--pg-surface-alt); color: var(--pg-text-muted);">
+                <th class="text-left p-1.5 border" style="border-color: var(--pg-border); width: 24%;">ICT / 市場時段</th>
+                <th class="text-left p-1.5 border font-mono-num" style="border-color: var(--pg-border); width: 17%; color: var(--pg-gold);">夏令 (3–11月)</th>
+                <th class="text-left p-1.5 border font-mono-num" style="border-color: var(--pg-border); width: 17%; color: var(--pg-accent);">冬令 (11–3月)</th>
+                <th class="text-left p-1.5 border" style="border-color: var(--pg-border);">對應重點品種與實戰焦點</th>
+              </tr>
+            </thead>
+            <tbody style="color: var(--pg-text-muted);">
+              <tr>
+                <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">HK Open 港指開盤</td>
+                <td class="p-1.5 border font-mono-num font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">09:15 – 10:30</td>
+                <td class="p-1.5 border font-mono-num font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">09:15 – 10:30</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);"><strong style="color: var(--pg-accent);">HS50</strong> 黃金波動期（無夏冬令切換・留意開盤 15–30 分鐘掃流動性）</td>
+              </tr>
+              <tr>
+                <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">London Kill Zone</td>
+                <td class="p-1.5 border font-mono-num" style="border-color: var(--pg-border);">14:00 – 17:00</td>
+                <td class="p-1.5 border font-mono-num" style="border-color: var(--pg-border);">15:00 – 18:00</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);"><strong style="color: var(--pg-accent);">EURUSD / XAUUSD</strong> 掃 Asia High/Low 形成當日高/低點（SB：15–16 / 16–17）</td>
+              </tr>
+              <tr>
+                <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">NY AM Kill Zone</td>
+                <td class="p-1.5 border font-mono-num font-bold" style="border-color: var(--pg-border); color: var(--pg-gold);">19:00 – 23:00</td>
+                <td class="p-1.5 border font-mono-num font-bold" style="border-color: var(--pg-border); color: var(--pg-accent);">20:00 – 00:00</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);"><strong style="color: var(--pg-accent);">NQ / DJI / S&amp;P500 / XAUUSD</strong> 主戰場（8:30 NY 新聞 + 9:30 美股開盤）</td>
+              </tr>
+              <tr style="background: var(--pg-gold-soft);">
+                <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-gold);">NY AM Silver Bullet ★</td>
+                <td class="p-1.5 border font-mono-num font-extrabold" style="border-color: var(--pg-border); color: var(--pg-gold);">22:00 – 23:00</td>
+                <td class="p-1.5 border font-mono-num font-extrabold" style="border-color: var(--pg-border); color: var(--pg-gold);">23:00 – 00:00</td>
+                <td class="p-1.5 border font-semibold" style="border-color: var(--pg-border); color: var(--pg-text);">美股開盤 30 分鐘後掃流動性 → 1m/5m FVG 進場最高勝率時段</td>
+              </tr>
+              <tr>
+                <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">NY PM / PM SB</td>
+                <td class="p-1.5 border font-mono-num" style="border-color: var(--pg-border);">01:30 – 04:00</td>
+                <td class="p-1.5 border font-mono-num" style="border-color: var(--pg-border);">02:30 – 05:00</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);">PM Silver Bullet（02–03 / 03–04）；香港夜深易疲倦，切忌狀態差硬炒！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Section 2: 6-Asset SMT Pairing & Correlation Card -->
+        <div class="g-title-bar">二、6 大品種 SMT 配對與關聯性速查卡（盤前必睇）</div>
+        <div class="grid grid-cols-3 gap-2.5 mb-3">
+          <div class="g-card p-2.5" style="border-top: 2.5px solid var(--pg-accent);">
+            <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-accent);">GROUP 01 · 美指三角 SMT</div>
+            <div class="text-[10px] font-extrabold mt-0.5">NQ ↔ S&amp;P500 ↔ DJI</div>
+            <p class="text-[8px] mt-1 leading-snug" style="color: var(--pg-text-muted);">
+              當大盤掃低位時，若 <strong>ES/DJI 創低而 NQ 唔創低</strong>（強勢背離），代表機構吸籌 → <strong>做多揀最強嗰隻 (NQ)</strong>；反之做空揀最弱嗰隻！
+            </p>
+          </div>
+          <div class="g-card p-2.5" style="border-top: 2.5px solid var(--pg-gold);">
+            <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-gold);">GROUP 02 · 美元反比組</div>
+            <div class="text-[10px] font-extrabold mt-0.5">XAUUSD / EURUSD ↔ DXY</div>
+            <p class="text-[8px] mt-1 leading-snug" style="color: var(--pg-text-muted);">
+              落單前必睇 <strong>DXY (美元指數)</strong>。若 DXY 剛好掃完 PDH / 4H CRT High 出現反轉信號，做多 EURUSD 或 XAUUSD 嘅勝率會大幅提升。
+            </p>
+          </div>
+          <div class="g-card p-2.5" style="border-top: 2.5px solid var(--pg-green);">
+            <div class="font-mono-num text-[8px] font-bold" style="color: var(--pg-green);">GROUP 03 · 獨立亞盤組</div>
+            <div class="text-[10px] font-extrabold mt-0.5">HS50 (恆指期貨)</div>
+            <p class="text-[8px] mt-1 leading-snug" style="color: var(--pg-text-muted);">
+              重點盯實<strong>前日高低 (PDH/PDL)</strong>、<strong>夜期高低</strong>與開盤首 15–30 分鐘 Judas Swing；切忌用美指心態死守，到關鍵 POI 記得分批平倉。
+            </p>
+          </div>
+        </div>
+
+        <!-- Section 3: Objective A+ / A / B / C Grading Rubric -->
+        <div class="g-title-bar">三、A+ / A / B / C 客觀交易評級標準（嚴禁以盈虧論英雄！）</div>
+        <div class="g-card p-2.5 mb-3">
+          <table class="w-full border-collapse text-[8.2px]">
+            <thead>
+              <tr style="background: var(--pg-surface-alt); color: var(--pg-text-muted);">
+                <th class="text-center p-1.5 border" style="border-color: var(--pg-border); width: 9%;">Grade</th>
+                <th class="text-left p-1.5 border" style="border-color: var(--pg-border); width: 17%;">Checklist 分數</th>
+                <th class="text-left p-1.5 border" style="border-color: var(--pg-border); width: 22%;">時段 &amp; 大方向</th>
+                <th class="text-left p-1.5 border" style="border-color: var(--pg-border);">執行紀律與情緒稅定義</th>
+              </tr>
+            </thead>
+            <tbody style="color: var(--pg-text-muted);">
+              <tr>
+                <td class="p-1.5 border text-center font-mono-num font-extrabold" style="border-color: var(--pg-border); color: var(--pg-gold); background: var(--pg-gold-soft);">A+</td>
+                <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">5–7 / 7 項</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);">順 HTF 大勢 + KZ 內</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);"><strong style="color: var(--pg-green);">情緒稅 = 0R</strong>，100% 跟足劇本與 3-TP（<strong>就算打 SL 依然係 A+！</strong>）</td>
+              </tr>
+              <tr>
+                <td class="p-1.5 border text-center font-mono-num font-extrabold" style="border-color: var(--pg-border); color: var(--pg-accent);">A</td>
+                <td class="p-1.5 border font-bold" style="border-color: var(--pg-border); color: var(--pg-text);">4–5 / 7 項</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);">順 HTF 大勢 + KZ 內</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);">整體跟計劃，僅有極輕微偏差（如早少少平 TP3，情緒稅 &lt; 0.3R）</td>
+              </tr>
+              <tr>
+                <td class="p-1.5 border text-center font-mono-num font-extrabold" style="border-color: var(--pg-border); color: var(--pg-text);">B</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);">3 / 7 項</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);">逆小勢或非黃金時段</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);">條件未完全成熟就提早落單，或因猶豫／心急產生明顯情緒稅</td>
+              </tr>
+              <tr>
+                <td class="p-1.5 border text-center font-mono-num font-extrabold" style="border-color: var(--pg-border); color: var(--pg-red); background: var(--pg-red-soft);">C</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);">≤ 2 / 7 項</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);">無劇本 / 疲倦硬炒</td>
+                <td class="p-1.5 border" style="border-color: var(--pg-border);"><strong style="color: var(--pg-red);">違規交易</strong>（FOMO 追單、報復重倉、亂拉 SL；<strong>就算撞彩贏錢都係 C！</strong>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Section 4: 3-TP Weighted Net R Formula & Quick Examples -->
+        <div class="g-title-bar">四、3 注分批平倉 (3-TP) 總 Net R 極速計算公式（3 秒計完）</div>
+        <div class="g-card p-3 flex-1 flex flex-col justify-between">
+          <div class="p-2 rounded-lg text-center font-mono-num text-[10px] font-extrabold mb-2" style="background: var(--pg-accent-soft); color: var(--pg-accent); border: 1px solid var(--pg-accent);">
+            Total Net R ＝ ( TP1比例 × TP1單注R ) ＋ ( TP2比例 × TP2單注R ) ＋ ( TP3比例 × TP3單注R )
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-[8.2px]">
+            <div class="g-card-alt p-2">
+              <div class="font-bold mb-1" style="color: var(--pg-green);">範例 A：3 注全數達標（50% / 30% / 20%）</div>
+              <div class="font-mono-num space-y-0.5" style="color: var(--pg-text-muted);">
+                <div>• TP1 (50% @ +1.5R) → 0.50 × 1.5 ＝ <strong style="color: var(--pg-text);">+0.75R</strong></div>
+                <div>• TP2 (30% @ +3.0R) → 0.30 × 3.0 ＝ <strong style="color: var(--pg-text);">+0.90R</strong></div>
+                <div>• TP3 (20% @ +4.2R) → 0.20 × 4.2 ＝ <strong style="color: var(--pg-text);">+0.84R</strong></div>
+              </div>
+              <div class="mt-1 pt-1 border-t font-mono-num font-bold" style="border-color: var(--pg-border); color: var(--pg-green);">
+                總 Net R ＝ 0.75 + 0.90 + 0.84 ＝ +2.49 R
+              </div>
+            </div>
+            <div class="g-card-alt p-2">
+              <div class="font-bold mb-1" style="color: var(--pg-gold);">範例 B：食完 TP1 後推保本，其餘 50% 打 BE</div>
+              <div class="font-mono-num space-y-0.5" style="color: var(--pg-text-muted);">
+                <div>• TP1 (50% @ +1.6R) → 0.50 × 1.6 ＝ <strong style="color: var(--pg-text);">+0.80R</strong></div>
+                <div>• TP2 (30% 打 BE)   → 0.30 × 0.0 ＝ <strong style="color: var(--pg-text);"> 0.00R</strong></div>
+                <div>• TP3 (20% 打 BE)   → 0.20 × 0.0 ＝ <strong style="color: var(--pg-text);"> 0.00R</strong></div>
+              </div>
+              <div class="mt-1 pt-1 border-t font-mono-num font-bold" style="border-color: var(--pg-border); color: var(--pg-gold);">
+                總 Net R ＝ +0.80 R（無風險鎖定利潤！）
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="g-footer">
+          <span class="font-mono-num">2027 TRADING JOURNAL USER GUIDELINE · PAGE 06 / 08</span>
+          <span class="g-designer">Designed by Louis Chu</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 7: DAILY, LEDGER, WEEKEND & PROP FIRM SOP                      -->
+    <!-- =================================================================== -->
+    <div class="page-slot">
+      <section id="guide-p7" class="guide-page theme-dark">
+        <div class="g-header">
+          <div>
+            <span class="font-mono-num text-[9px] font-bold" style="color: var(--pg-green);">CHAPTER 06</span>
+            <h2 class="text-[15px] font-extrabold leading-tight">每日盤前、總帳目與週末覆盤標準流程 (SOP)</h2>
+          </div>
+          <a href="#guide-p1" class="g-badge no-underline font-mono-num" style="background: var(--pg-surface-alt); color: var(--pg-text-muted); border: 1px solid var(--pg-border);">↑ 回目錄</a>
+        </div>
+
+        <!-- Visual Timeline SOP -->
+        <div class="g-title-bar">一、職業交易員黃金時間軸（總計每日只需 15 分鐘）</div>
+        <div class="space-y-3 mb-4">
+          <!-- SOP 1 -->
+          <div class="g-card p-3 flex gap-3 items-start" style="border-left: 4px solid var(--pg-accent);">
+            <div class="w-24 shrink-0">
+              <div class="font-mono-num text-[9px] font-extrabold" style="color: var(--pg-accent);">STEP A</div>
+              <div class="text-[11px] font-bold">開盤前 10 分鐘</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-dim);">使用：盤前計劃頁</div>
+            </div>
+            <div class="flex-1 grid grid-cols-2 gap-2 text-[8.5px]" style="color: var(--pg-text-muted);">
+              <div>
+                <strong style="color: var(--pg-text);">1. 自我身心掃描：</strong>圈選精力與心態。若圈咗「疲倦」或「剛輸想追」，當日自動減半風險或改做模擬觀察。
+              </div>
+              <div>
+                <strong style="color: var(--pg-text);">2. DXY + SMT 領頭羊：</strong>炒 XAUUSD/EURUSD 先定 DXY Bias；炒美指先睇 NQ / ES / DJI 邊隻最強做多、邊隻最弱做空。
+              </div>
+              <div>
+                <strong style="color: var(--pg-text);">3. 查 Red Folder 新聞：</strong>寫低 HKT 紅字數據時間，標記新聞前後避開交易，唔好喺新聞針尖送頭。
+              </div>
+              <div>
+                <strong style="color: var(--pg-text);">4. 寫 If-Then 劇本：</strong>貼一張 HTF 圖，寫低「如果掃咗 Asia Low 並喺 15m 確認就做多；否則唔做」。
+              </div>
+            </div>
+          </div>
+
+          <!-- SOP 2 -->
+          <div class="g-card p-3 flex gap-3 items-start" style="border-left: 4px solid var(--pg-gold);">
+            <div class="w-24 shrink-0">
+              <div class="font-mono-num text-[9px] font-extrabold" style="color: var(--pg-gold);">STEP B</div>
+              <div class="text-[11px] font-bold">平倉後 3 分鐘</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-dim);">交易頁 → 總帳目頁</div>
+            </div>
+            <div class="flex-1 grid grid-cols-2 gap-2 text-[8.5px]" style="color: var(--pg-text-muted);">
+              <div>
+                <strong style="color: var(--pg-text);">1. 趁熱貼圖寫覆盤：</strong>喺交易頁貼上平倉後截圖，填好 3-TP、MAE/MFE、Plan R 同情緒稅，趁記憶最鮮明記低 1–2 句反思。
+              </div>
+              <div>
+                <strong style="color: var(--pg-gold);">2. 15 秒過數「交易總帳目」★：</strong>即刻點頁籤跳去 <strong>Trade Ledger</strong>，抄低該筆單嘅 <span class="font-mono-num">#編號 / 日期 / 品種 / Grade / Plan R / Net R / 情緒稅</span>。呢 15 秒幫你月底慳返 2 個鐘！
+              </div>
+            </div>
+          </div>
+
+          <!-- SOP 3 -->
+          <div class="g-card p-3 flex gap-3 items-start" style="border-left: 4px solid var(--pg-purple);">
+            <div class="w-24 shrink-0">
+              <div class="font-mono-num text-[9px] font-extrabold" style="color: var(--pg-purple);">STEP C</div>
+              <div class="text-[11px] font-bold">週末 30 分鐘</div>
+              <div class="text-[8px] mt-0.5" style="color: var(--pg-text-dim);">使用：週/週末覆盤頁</div>
+            </div>
+            <div class="flex-1 grid grid-cols-2 gap-2 text-[8.5px]" style="color: var(--pg-text-muted);">
+              <div>
+                <strong style="color: var(--pg-text);">1. 結算本週情緒稅：</strong>睇返總帳目，加總本週所有負數情緒稅，喺「失誤統計」畫正字，搵出下週唯一要改嘅壞習慣。
+              </div>
+              <div>
+                <strong style="color: var(--pg-green);">2. 紀錄 Missed A+ 與 Good Skips：</strong>Missed A+ 幫你克服猶豫；Good Skips（守紀律忍手無做）係無形盈利，記得獎賞自己！
+              </div>
+              <div class="col-span-2">
+                <strong style="color: var(--pg-text);">3. 鎖定下週 HTF 大方向：</strong>填好 6 大品種下週嘅 <span class="font-mono-num">Weekly Bias / PWH-PWL / CRT Range / DOL</span>，並把本週最靚嘅 1 單複製去 <strong>Playbook</strong> 頁收藏。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Prop Firm Survival & Monthly Review -->
+        <div class="grid grid-cols-2 gap-3 flex-1">
+          <div class="g-card p-3 flex flex-col justify-between">
+            <div>
+              <div class="g-title-bar">二、Prop Firm 考試與出金生存指南</div>
+              <p class="text-[8.5px] leading-relaxed mb-2" style="color: var(--pg-text-muted);">
+                如果你用緊 FTMO / Topstep / Apex 等 Prop Firm 帳戶，開新帳戶第一日必須喺 <strong>Tab 02「規則 &amp; 風控」</strong>填實以下 3 條紅線：
+              </p>
+              <ul class="space-y-1.5 text-[8.5px]" style="color: var(--pg-text-muted);">
+                <li class="g-card-alt p-2"><strong style="color: var(--pg-red);">Max Daily DD：</strong>建議自己定嘅「個人停手線」比 Prop Firm 規定鬆動 30%（例如佢限 5%，你自己 3% 就強制熄機）。</li>
+                <li class="g-card-alt p-2"><strong style="color: var(--pg-gold);">Consistency Rule 一致性規則：</strong>留意單日盈利唔好超過總盈利上限（例如 20%–30%），達標即停手唔好貪心。</li>
+                <li class="g-card-alt p-2"><strong style="color: var(--pg-accent);">News Rule 新聞限制：</strong>標明所屬公司係禁「前後 2 分鐘」定「前後 5 分鐘」進平倉，防止贏錢都唔計數。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="g-card p-3 flex flex-col justify-between">
+            <div>
+              <div class="g-title-bar">三、月底 4 個必答覆盤問題</div>
+              <p class="text-[8.5px] leading-relaxed mb-2" style="color: var(--pg-text-muted);">
+                每個月底睇住 <strong>Trade Ledger</strong> 同 <strong>月度總覽頁</strong>，誠實回答以下 4 條問題，你嘅交易水平會以倍數躍升：
+              </p>
+              <ol class="space-y-1.5 text-[8.5px] list-decimal pl-4" style="color: var(--pg-text-muted);">
+                <li class="pl-1"><strong style="color: var(--pg-text);">邊個品種同邊個鐘數係我嘅提款機？</strong>（下個月集中火力做呢兩個組合）</li>
+                <li class="pl-1"><strong style="color: var(--pg-text);">邊個品種或時段係我嘅送錢黑洞？</strong>（例如成日喺 Asia Range 輸錢 → 下個月直接 Cut 走）</li>
+                <li class="pl-1"><strong style="color: var(--pg-text);">如果今個月「情緒稅 = 0」，我本來會賺幾多 R？</strong>（睇清自己係策略問題定執行問題）</li>
+                <li class="pl-1"><strong style="color: var(--pg-text);">Limit Order 定 Market Order 嘅平均 Net R 更高？</strong>（微調進場習慣）</li>
+              </ol>
+            </div>
+            <div class="p-2 rounded text-[8px] font-semibold text-center" style="background: var(--pg-gold-soft); color: var(--pg-gold);">
+              「沒有紀錄的交易只是賭博；持續覆盤的數據才是複利。」
+            </div>
+          </div>
+        </div>
+
+        <footer class="g-footer">
+          <span class="font-mono-num">2027 TRADING JOURNAL USER GUIDELINE · PAGE 07 / 08</span>
+          <span class="g-designer">Designed by Louis Chu</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 8: COMMON PITFALLS Q&A & 30-DAY HABIT TRACKER                  -->
+    <!-- =================================================================== -->
+    <div class="page-slot">
+      <section id="guide-p8" class="guide-page theme-dark">
+        <div class="g-header">
+          <div>
+            <span class="font-mono-num text-[9px] font-bold" style="color: var(--pg-purple);">CHAPTER 07</span>
+            <h2 class="text-[15px] font-extrabold leading-tight">寫日誌常見 5 大盲點 Q&amp;A 與 30 日習慣養成表</h2>
+          </div>
+          <a href="#guide-p1" class="g-badge no-underline font-mono-num" style="background: var(--pg-surface-alt); color: var(--pg-text-muted); border: 1px solid var(--pg-border);">↑ 回目錄</a>
+        </div>
+
+        <!-- 5 Common Pitfalls -->
+        <div class="g-title-bar">一、90% 交易員寫日誌半途而廢嘅 5 大盲點（與破解法）</div>
+        <div class="space-y-2 mb-4">
+          <div class="g-card p-2.5 flex items-start gap-2.5">
+            <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0" style="background: var(--pg-red-soft); color: var(--pg-red);">盲點 01</span>
+            <div class="text-[8.5px] leading-relaxed">
+              <strong style="color: var(--pg-text);">只記贏錢嘅 A+ 靚單，輸錢單覺得核突唔想寫。</strong>
+              <span style="color: var(--pg-text-muted);"> → <strong>破解：</strong>輸錢單先至係值錢嘅金礦！每筆輸單一定要貼圖同計情緒稅，連續記 10 筆輸單你就會發現原來 7 成係犯同一個錯。</span>
+            </div>
+          </div>
+          <div class="g-card p-2.5 flex items-start gap-2.5">
+            <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0" style="background: var(--pg-red-soft); color: var(--pg-red);">盲點 02</span>
+            <div class="text-[8.5px] leading-relaxed">
+              <strong style="color: var(--pg-text);">寫到好似寫作文咁長，寫兩日就嫌煩放棄。</strong>
+              <span style="color: var(--pg-text-muted);"> → <strong>破解：</strong>用盡本手帳嘅「圈選」設計，MTFA 每層最多寫 5 個關鍵詞，覆盤心得限寫 2 句，成頁控制喺 3 分鐘內完成。</span>
+            </div>
+          </div>
+          <div class="g-card p-2.5 flex items-start gap-2.5">
+            <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0" style="background: var(--pg-red-soft); color: var(--pg-red);">盲點 03</span>
+            <div class="text-[8.5px] leading-relaxed">
+              <strong style="color: var(--pg-text);">只顧住「記」，但從來唔「睇返轉頭覆盤」。</strong>
+              <span style="color: var(--pg-text-muted);"> → <strong>破解：</strong>記帳本身唔會令你變勁，<strong>週末覆盤頁</strong>先會。固定每逢 Sat 或 Sun 拎一杯咖啡，花 30 分鐘睇一次本週總帳目。</span>
+            </div>
+          </div>
+          <div class="g-card p-2.5 flex items-start gap-2.5">
+            <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0" style="background: var(--pg-red-soft); color: var(--pg-red);">盲點 04</span>
+            <div class="text-[8.5px] leading-relaxed">
+              <strong style="color: var(--pg-text);">以「結果論英雄」（贏錢就評 A+，輸錢就評 C）。</strong>
+              <span style="color: var(--pg-text-muted);"> → <strong>破解：</strong>嚴格按執行紀律評 Grade！跟足計劃但打 SL 依然係 <strong>A+ 交易</strong>；逆勢重倉 FOMO 撞彩贏錢依然係 <strong>C 級壞交易</strong>。</span>
+            </div>
+          </div>
+          <div class="g-card p-2.5 flex items-start gap-2.5">
+            <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0" style="background: var(--pg-red-soft); color: var(--pg-red);">盲點 05</span>
+            <div class="text-[8.5px] leading-relaxed">
+              <strong style="color: var(--pg-text);">無記錄「無落單嘅好忍手 (Good Skips)」。</strong>
+              <span style="color: var(--pg-text-muted);"> → <strong>破解：</strong>喺震盪市忍手唔做其實幫你保住咗 1–2R，記低喺每週覆盤頁，幫大腦建立「守紀律 = 有成就感」嘅正向回饋。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 30-Day Habit Tracker (Handwrite directly in GoodNotes!) -->
+        <div class="g-title-bar">二、30 日職業交易習慣養成挑戰（可直接在 GoodNotes 打剔！）</div>
+        <div class="g-card p-3.5 mb-4">
+          <div class="flex items-center justify-between mb-2.5 text-[8.5px]">
+            <span style="color: var(--pg-text-muted);">每完成一日「盤前計劃 → 跟計劃執行 → 過數總帳目」，就用綠筆打一個大剔 ✓（唔交易嘅休息日亦計守紀律！）</span>
+            <span class="font-mono-num font-bold" style="color: var(--pg-gold);">START DATE: ____/____/2027</span>
+          </div>
+          <div class="grid grid-cols-10 gap-2">
+            <!-- 30 Boxes generated cleanly via HTML -->
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D01</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D02</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D03</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D04</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D05</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D06</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between" style="border-color: var(--pg-gold);"><span class="font-mono-num text-[7.5px] font-bold" style="color: var(--pg-gold);">D07 覆</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D08</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D09</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D10</span></div>
+
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D11</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D12</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D13</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between" style="border-color: var(--pg-gold);"><span class="font-mono-num text-[7.5px] font-bold" style="color: var(--pg-gold);">D14 覆</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D15</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D16</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D17</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D18</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D19</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D20</span></div>
+
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between" style="border-color: var(--pg-gold);"><span class="font-mono-num text-[7.5px] font-bold" style="color: var(--pg-gold);">D21 覆</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D22</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D23</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D24</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D25</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D26</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D27</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between" style="border-color: var(--pg-gold);"><span class="font-mono-num text-[7.5px] font-bold" style="color: var(--pg-gold);">D28 覆</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between"><span class="font-mono-num text-[7.5px]" style="color: var(--pg-text-dim);">D29</span></div>
+            <div class="g-card-alt h-11 p-1 flex flex-col justify-between" style="border-color: var(--pg-green); background: var(--pg-green-soft);"><span class="font-mono-num text-[7.5px] font-extrabold" style="color: var(--pg-green);">D30 ★</span></div>
+          </div>
+        </div>
+
+        <!-- Closing Commitment Banner -->
+        <div class="g-card p-4 flex-1 flex flex-col justify-center items-center text-center dot-bg" style="border-color: var(--pg-gold);">
+          <div class="font-mono-num text-[9px] font-bold tracking-[0.2em] uppercase" style="color: var(--pg-accent);">2027 TRADER'S PLEDGE</div>
+          <div class="text-[13px] font-extrabold mt-1.5" style="color: var(--pg-text);">
+            「我只交易我的計劃，接受止蝕作為成本，用數據而非情緒指導每一筆交易。」
+          </div>
+          <div class="flex items-center gap-6 mt-4 text-[9px]" style="color: var(--pg-text-muted);">
+            <span>交易員簽署：_______________________</span>
+            <span>開始日期：____ / ____ / 2027</span>
+          </div>
+          <div class="mt-4 px-3.5 py-1 rounded-full border font-mono-num text-[9.5px] font-bold tracking-widest" style="border-color: var(--pg-gold); background: var(--pg-gold-soft); color: var(--pg-gold);">
+            Designed by Louis Chu · 2027 PRO EDITION
+          </div>
+        </div>
+
+        <footer class="g-footer">
+          <span class="font-mono-num">2027 TRADING JOURNAL USER GUIDELINE · PAGE 08 / 08</span>
+          <span class="g-designer">Designed by Louis Chu</span>
+        </footer>
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * 2027 ICT / SMC / CRT Trading Journal User Guideline (PDF Ready)
+     * Designed by Louis Chu
+     */
+    let currentTheme = 'dark';
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.querySelectorAll('.guide-page').forEach(pg => {
+        pg.classList.remove('theme-dark', 'theme-light');
+        pg.classList.add(`theme-${theme}`);
+      });
+
+      const activeCls = 'bg-amber-500 text-slate-950 shadow-sm';
+      const inactiveCls = 'text-slate-400 hover:text-slate-200';
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.className = `theme-btn px-3 py-1.5 rounded-md text-xs font-semibold transition ${btn.dataset.theme === theme ? activeCls : inactiveCls}`;
+      });
+
+      document.title = `TradingJournal_UserGuideline_2027_${theme === 'dark' ? 'Dark' : 'Light'}_LouisChu`;
+    }
+
+    function scalePagesToViewport() {
+      const slots = document.querySelectorAll('.page-slot');
+      const availWidth = Math.max(300, window.innerWidth - 32);
+
+      slots.forEach(slot => {
+        const page = slot.querySelector('.guide-page');
+        if (!page) return;
+        page.style.transform = 'none';
+        const naturalW = page.offsetWidth;
+        const naturalH = page.offsetHeight;
+        const scale = Math.min(1, availWidth / naturalW);
+        page.style.transform = `scale(${scale})`;
+        slot.style.height = `${Math.ceil(naturalH * scale)}px`;
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      });
+
+      document.getElementById('btn-print-guide').addEventListener('click', () => {
+        window.print();
+      });
+
+      window.addEventListener('resize', scalePagesToViewport);
+
+      applyTheme('dark');
+      scalePagesToViewport();
+    });
+  </script>
+</body>
+</html>
