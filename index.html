@@ -95,7 +95,7 @@
     .guide-page {
       width: 210mm;
       height: 297mm;
-      padding: 10mm 11mm 8mm 11mm;
+      padding: 8.5mm 10mm 7mm 10mm;
       background-color: var(--pg-bg);
       color: var(--pg-text);
       position: relative;
@@ -129,7 +129,7 @@
       gap: 4px;
       padding: 2px 7px;
       border-radius: 999px;
-      font-size: 8.5px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
     }
@@ -138,11 +138,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       border-radius: 999px;
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 800;
       background: var(--pg-accent);
       color: #0F172A;
@@ -153,8 +153,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
       border-bottom: 1.5px solid var(--pg-border);
       flex-shrink: 0;
     }
@@ -164,16 +164,16 @@
       align-items: center;
       justify-content: space-between;
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 5px;
       border-top: 1px solid var(--pg-border);
-      font-size: 8px;
+      font-size: 9px;
       color: var(--pg-text-dim);
       flex-shrink: 0;
     }
 
     .g-designer {
       font-family: var(--font-mono);
-      font-size: 8.5px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--pg-gold);
@@ -183,27 +183,41 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--pg-text);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .g-title-bar::before {
       content: '';
       display: inline-block;
       width: 3.5px;
-      height: 13px;
+      height: 14px;
       border-radius: 2px;
       background: var(--pg-accent);
     }
 
+    /* Uniform Typography Boost inside Guide Pages (Preserves Exact A4 Layout) */
+    .guide-page .text-\[7\.5px\] { font-size: 8.5px !important; line-height: 1.28; }
+    .guide-page .text-\[8px\] { font-size: 9px !important; line-height: 1.32; }
+    .guide-page .text-\[8\.2px\] { font-size: 9.2px !important; line-height: 1.32; }
+    .guide-page .text-\[8\.3px\] { font-size: 9.3px !important; line-height: 1.32; }
+    .guide-page .text-\[8\.5px\] { font-size: 9.6px !important; line-height: 1.36; }
+    .guide-page .text-\[9px\] { font-size: 10.2px !important; line-height: 1.38; }
+    .guide-page .text-\[9\.5px\] { font-size: 10.5px !important; }
+    .guide-page .text-\[10px\] { font-size: 11px !important; }
+    .guide-page .text-\[10\.5px\] { font-size: 11.5px !important; }
+    .guide-page .text-\[11px\] { font-size: 12px !important; }
+    .guide-page .leading-relaxed { line-height: 1.44 !important; }
+
+    /* Responsive Preview Scaling Container */
     .page-scaler-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
-      padding: 24px 12px 64px 12px;
+      gap: 24px;
+      padding: 24px 16px 64px 16px;
       width: 100%;
     }
 
@@ -920,14 +934,11 @@
           <!-- Callout 2 -->
           <div class="g-card p-2.5">
             <div class="flex items-center gap-2 mb-1">
-          <!-- Callout 4 (FIXED PAGE REF) -->
-          <div class="g-card p-2.5">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="g-callout-num" style="background: var(--pg-green);">4</span>
-              <span class="text-[10px] font-bold">3 注平倉、BE 規則與 MAE/MFE</span>
+              <span class="g-callout-num">2</span>
+              <span class="text-[10px] font-bold">MTFA 7 級漏斗（由大睇到細）</span>
             </div>
             <p class="text-[8.5px] leading-relaxed" style="color: var(--pg-text-muted);">
-              喺表頭先圈定今單嘅 <strong style="color: var(--pg-text);">BE 規則 (TP1 / MSS / 無)</strong>，避免臨場猶豫。每注平倉記低比例同依據（如 50% EQ、相反流動性）。詳細 MAE/MFE、情緒稅與 3-TP 計數公式請睇 <strong style="color: var(--pg-gold);">第 5–6 頁</strong>。
+              由上而下圈選 <strong>HTF (W/D/4H)</strong> 大方向與 DOL → <strong>MTF (1H/15m)</strong> 結構與 POI → <strong>LTF (5m/1m)</strong> 進場觸發模型。每層只需寫 3–5 個關鍵字（如「4H 掃 PDL + 1m FVG」），唔使寫長文。
             </p>
           </div>
 
@@ -949,7 +960,7 @@
               <span class="text-[10px] font-bold">3 注平倉、BE 規則與 MAE/MFE</span>
             </div>
             <p class="text-[8.5px] leading-relaxed" style="color: var(--pg-text-muted);">
-              喺表頭先圈定今單嘅 <strong style="color: var(--pg-text);">BE 規則 (TP1 / MSS / 無)</strong>，避免臨場猶豫。每注平倉記低比例同依據（如 50% EQ、相反流動性）。詳細 MAE/MFE 同情緒稅計法請睇 <strong style="color: var(--pg-gold);">第 4 頁圖解</strong>。
+              喺表頭先圈定今單嘅 <strong style="color: var(--pg-text);">BE 規則 (TP1 / MSS / 無)</strong>，避免臨場猶豫。每注平倉記低比例同依據（如 50% EQ、相反流動性）。詳細 MAE/MFE、情緒稅與 3-TP 計數公式請睇 <strong style="color: var(--pg-gold);">第 5–6 頁</strong>。
             </p>
           </div>
 
